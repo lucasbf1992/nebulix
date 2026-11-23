@@ -28,6 +28,39 @@ function loadFactor() {
     return DEFAULT_FACTOR;
 }
 
+// Translation along the dock axis for each icon (sorted by position) so the scaled row does not
+// overlap and the point under the pointer stays put, like the macOS dock. Continuous in `pointer`.
+export function computeShifts(centers, sizes, scales, pointer) {
+    const n = centers.length;
+    if (n === 0)
+        return [];
+    const extra = scales.map((s, i) => (s - 1) * sizes[i]);
+    // icon under the pointer, or the nearest one; f = pointer position within it (0..1)
+    let a = 0, best = Infinity;
+    for (let i = 0; i < n; i++) {
+        const start = centers[i] - sizes[i] / 2;
+        const d = pointer < start ? start - pointer : Math.max(0, pointer - (start + sizes[i]));
+        if (d < best) {
+            best = d;
+            a = i;
+        }
+    }
+    const f = Math.min(1, Math.max(0, (pointer - (centers[a] - sizes[a] / 2)) / (sizes[a] || 1)));
+    const shifts = new Array(n);
+    shifts[a] = extra[a] * (0.5 - f);
+    let acc = f * extra[a];
+    for (let j = a - 1; j >= 0; j--) {
+        shifts[j] = -(acc + extra[j] / 2);
+        acc += extra[j];
+    }
+    acc = (1 - f) * extra[a];
+    for (let j = a + 1; j < n; j++) {
+        shifts[j] = acc + extra[j] / 2;
+        acc += extra[j];
+    }
+    return shifts;
+}
+
 // One instance per dock window.
 class DockZoom {
     constructor(dock, getFactor) {
@@ -59,10 +92,18 @@ class DockZoom {
     }
 
     _items() {
-        const box = this._dock.dash?._box;
+        const dash = this._dock.dash;
+        const box = dash?._box;
         if (!box)
             return [];
-        return box.get_children().filter(a => a.child && a.visible && a.mapped);
+        // the "Show Applications" button lives outside the icon box, but it must take part in the
+        // layout or the magnified row slides over it
+        const all = [...box.get_children(), ...(dash._showAppsIcon ? [dash._showAppsIcon] : [])]
+            .filter(a => a.child && a.visible && a.mapped);
+        const side = this._dock._position;
+        const axis = side === St.Side.BOTTOM || side === St.Side.TOP ? 0 : 1;
+        const pos = new Map(all.map(a => [a, a.get_transformed_position()[axis]]));
+        return all.sort((a, b) => pos.get(a) - pos.get(b));
     }
 
     _onHover() {
@@ -118,13 +159,11 @@ class DockZoom {
                 settled = false;
             return Math.abs(nxt - target) <= 0.002 ? target : nxt;
         });
-        // push neighbours apart so scaled icons do not overlap, keeping the row centred
-        const extra = scales.map((s, i) => (s - 1) * sizes[i]);
-        const total = extra.reduce((a, b) => a + b, 0);
-        let acc = 0;
+        // push neighbours apart so scaled icons do not overlap, anchored at the pointer so the icon
+        // under the cursor stays over its own (unscaled, clickable) slot
+        const shifts = computeShifts(centers, sizes, scales, pointer);
         items.forEach((it, i) => {
-            const shift = acc + extra[i] / 2 - total / 2;
-            acc += extra[i];
+            const shift = shifts[i];
             this._state.set(it, scales[i]);
             this._apply(it, scales[i], shift, side);
         });
