@@ -5,6 +5,7 @@
     "nebulix": {
       "label": "Nebulix (roxo escuro)",
       "scheme": "dark",
+      "pair": "nebulix-light",
       "default_accent": "nebulix",
       "gnome_accent_default": "purple",
       "solid_accent": false,
@@ -100,6 +101,7 @@
     "macos-dark": {
       "label": "macOS Dark",
       "scheme": "dark",
+      "pair": "macos-light",
       "default_accent": "blue",
       "gnome_accent_default": "blue",
       "solid_accent": true,
@@ -204,6 +206,7 @@
     "macos-light": {
       "label": "macOS Light",
       "scheme": "light",
+      "pair": "macos-dark",
       "default_accent": "blue",
       "gnome_accent_default": "blue",
       "solid_accent": true,
@@ -304,6 +307,7 @@
     "nebulix-light": {
       "label": "Nebulix Light (roxo claro)",
       "scheme": "light",
+      "pair": "nebulix",
       "default_accent": "nebulix",
       "gnome_accent_default": "purple",
       "solid_accent": false,
@@ -386,6 +390,532 @@
           "#A66BFF",
           "#12A5B0",
           "#1B1430"
+        ]
+      }
+    },
+    "catppuccin-mocha": {
+      "label": "Catppuccin Mocha",
+      "family": "catppuccin",
+      "scheme": "dark",
+      "pair": "catppuccin-latte",
+      "contrast": "aa",
+      "source": {
+        "url": "https://github.com/catppuccin/palette",
+        "version": "1.8.0"
+      },
+      "default_accent": "mauve",
+      "gnome_accent_default": "purple",
+      "solid_accent": false,
+      "link": "accent",
+      "wallpaper_from": "catppuccin-mocha",
+      "icons": {
+        "overlay": true
+      },
+      "package": {
+        "window_buttons": "gnome",
+        "topbar": "floating",
+        "radius": 12,
+        "icons": "whitesur",
+        "dock": "macos",
+        "dock_opacity": 75,
+        "terminal_opacity": 95,
+        "terminal_cursor": "block",
+        "variant": "dark",
+        "wallpaper": "gen-orbit"
+      },
+      "base": {
+        "bg-0": "#11111B",
+        "bg-1": "#1E1E2E",
+        "bg-2": "#313244",
+        "bg-3": "#45475A",
+        "border": "#585B70",
+        "fg-0": "#CDD6F4",
+        "fg-1": "#BAC2DE",
+        "fg-2": "#7F849C",
+        "purple": "#CBA6F7",
+        "magenta": "#F5C2E7",
+        "cyan": "#94E2D5",
+        "red": "#F38BA8",
+        "green": "#A6E3A1",
+        "yellow": "#F9E2AF",
+        "blue": "#89B4FA"
+      },
+      "deviations": {},
+      "accents": {
+        "rosewater": {
+          "hex": "#F5E0DC",
+          "gnome": "pink"
+        },
+        "flamingo": {
+          "hex": "#F2CDCD",
+          "gnome": "pink"
+        },
+        "pink": {
+          "hex": "#F5C2E7",
+          "gnome": "pink"
+        },
+        "mauve": {
+          "hex": "#CBA6F7",
+          "gnome": "purple"
+        },
+        "red": {
+          "hex": "#F38BA8",
+          "gnome": "red"
+        },
+        "maroon": {
+          "hex": "#EBA0AC",
+          "gnome": "red"
+        },
+        "peach": {
+          "hex": "#FAB387",
+          "gnome": "orange"
+        },
+        "yellow": {
+          "hex": "#F9E2AF",
+          "gnome": "yellow"
+        },
+        "green": {
+          "hex": "#A6E3A1",
+          "gnome": "green"
+        },
+        "teal": {
+          "hex": "#94E2D5",
+          "gnome": "teal"
+        },
+        "sky": {
+          "hex": "#89DCEB",
+          "gnome": "teal"
+        },
+        "sapphire": {
+          "hex": "#74C7EC",
+          "gnome": "teal"
+        },
+        "blue": {
+          "hex": "#89B4FA",
+          "gnome": "blue"
+        },
+        "lavender": {
+          "hex": "#B4BEFE",
+          "gnome": "blue"
+        }
+      },
+      "ansi": {
+        "normal": [
+          "#45475A",
+          "#F38BA8",
+          "#A6E3A1",
+          "#F9E2AF",
+          "#89B4FA",
+          "#F5C2E7",
+          "#94E2D5",
+          "#A6ADC8"
+        ],
+        "bright": [
+          "#585B70",
+          "#F37799",
+          "#89D88B",
+          "#EBD391",
+          "#74A8FC",
+          "#F2AEDE",
+          "#6BD7CA",
+          "#BAC2DE"
+        ]
+      }
+    },
+    "catppuccin-macchiato": {
+      "label": "Catppuccin Macchiato",
+      "family": "catppuccin",
+      "scheme": "dark",
+      "pair": "catppuccin-latte",
+      "contrast": "aa",
+      "terminal_opacity_min": 72,
+      "source": {
+        "url": "https://github.com/catppuccin/palette",
+        "version": "1.8.0"
+      },
+      "default_accent": "mauve",
+      "gnome_accent_default": "purple",
+      "solid_accent": false,
+      "link": "accent",
+      "wallpaper_from": "catppuccin-macchiato",
+      "icons": {
+        "overlay": true
+      },
+      "package": {
+        "window_buttons": "gnome",
+        "topbar": "floating",
+        "radius": 12,
+        "icons": "whitesur",
+        "dock": "macos",
+        "dock_opacity": 75,
+        "terminal_opacity": 95,
+        "terminal_cursor": "block",
+        "variant": "dark",
+        "wallpaper": "gen-orbit"
+      },
+      "base": {
+        "bg-0": "#181926",
+        "bg-1": "#24273A",
+        "bg-2": "#363A4F",
+        "bg-3": "#494D64",
+        "border": "#5B6078",
+        "fg-0": "#CAD3F5",
+        "fg-1": "#B8C0E0",
+        "fg-2": "#8087A2",
+        "purple": "#C6A0F6",
+        "magenta": "#F5BDE6",
+        "cyan": "#8BD5CA",
+        "red": "#ED8796",
+        "green": "#A6DA95",
+        "yellow": "#EED49F",
+        "blue": "#8AADF4"
+      },
+      "deviations": {},
+      "accents": {
+        "rosewater": {
+          "hex": "#F4DBD6",
+          "gnome": "pink"
+        },
+        "flamingo": {
+          "hex": "#F0C6C6",
+          "gnome": "pink"
+        },
+        "pink": {
+          "hex": "#F5BDE6",
+          "gnome": "pink"
+        },
+        "mauve": {
+          "hex": "#C6A0F6",
+          "gnome": "purple"
+        },
+        "red": {
+          "hex": "#ED8796",
+          "gnome": "red"
+        },
+        "maroon": {
+          "hex": "#EE99A0",
+          "gnome": "red"
+        },
+        "peach": {
+          "hex": "#F5A97F",
+          "gnome": "orange"
+        },
+        "yellow": {
+          "hex": "#EED49F",
+          "gnome": "yellow"
+        },
+        "green": {
+          "hex": "#A6DA95",
+          "gnome": "green"
+        },
+        "teal": {
+          "hex": "#8BD5CA",
+          "gnome": "teal"
+        },
+        "sky": {
+          "hex": "#91D7E3",
+          "gnome": "teal"
+        },
+        "sapphire": {
+          "hex": "#7DC4E4",
+          "gnome": "teal"
+        },
+        "blue": {
+          "hex": "#8AADF4",
+          "gnome": "blue"
+        },
+        "lavender": {
+          "hex": "#B7BDF8",
+          "gnome": "blue"
+        }
+      },
+      "ansi": {
+        "normal": [
+          "#494D64",
+          "#ED8796",
+          "#A6DA95",
+          "#EED49F",
+          "#8AADF4",
+          "#F5BDE6",
+          "#8BD5CA",
+          "#A5ADCB"
+        ],
+        "bright": [
+          "#5B6078",
+          "#EC7486",
+          "#8CCF7F",
+          "#E1C682",
+          "#78A1F6",
+          "#F2A9DD",
+          "#63CBC0",
+          "#B8C0E0"
+        ]
+      }
+    },
+    "catppuccin-frappe": {
+      "label": "Catppuccin Frappé",
+      "family": "catppuccin",
+      "scheme": "dark",
+      "pair": "catppuccin-latte",
+      "contrast": "aa",
+      "terminal_opacity_min": 77,
+      "source": {
+        "url": "https://github.com/catppuccin/palette",
+        "version": "1.8.0"
+      },
+      "default_accent": "mauve",
+      "gnome_accent_default": "purple",
+      "solid_accent": false,
+      "link": "accent",
+      "wallpaper_from": "catppuccin-frappe",
+      "icons": {
+        "overlay": true
+      },
+      "package": {
+        "window_buttons": "gnome",
+        "topbar": "floating",
+        "radius": 12,
+        "icons": "whitesur",
+        "dock": "macos",
+        "dock_opacity": 75,
+        "terminal_opacity": 95,
+        "terminal_cursor": "block",
+        "variant": "dark",
+        "wallpaper": "gen-orbit"
+      },
+      "base": {
+        "bg-0": "#232634",
+        "bg-1": "#303446",
+        "bg-2": "#414559",
+        "bg-3": "#51576D",
+        "border": "#626880",
+        "fg-0": "#C6D0F5",
+        "fg-1": "#B5BFE2",
+        "fg-2": "#838BA7",
+        "purple": "#CA9EE6",
+        "magenta": "#F4B8E4",
+        "cyan": "#81C8BE",
+        "red": "#E78284",
+        "green": "#A6D189",
+        "yellow": "#E5C890",
+        "blue": "#8CAAEE"
+      },
+      "deviations": {},
+      "accents": {
+        "rosewater": {
+          "hex": "#F2D5CF",
+          "gnome": "pink"
+        },
+        "flamingo": {
+          "hex": "#EEBEBE",
+          "gnome": "pink"
+        },
+        "pink": {
+          "hex": "#F4B8E4",
+          "gnome": "pink"
+        },
+        "mauve": {
+          "hex": "#CA9EE6",
+          "gnome": "purple"
+        },
+        "red": {
+          "hex": "#E78284",
+          "gnome": "red"
+        },
+        "maroon": {
+          "hex": "#EA999C",
+          "gnome": "red"
+        },
+        "peach": {
+          "hex": "#EF9F76",
+          "gnome": "orange"
+        },
+        "yellow": {
+          "hex": "#E5C890",
+          "gnome": "yellow"
+        },
+        "green": {
+          "hex": "#A6D189",
+          "gnome": "green"
+        },
+        "teal": {
+          "hex": "#81C8BE",
+          "gnome": "teal"
+        },
+        "sky": {
+          "hex": "#99D1DB",
+          "gnome": "teal"
+        },
+        "sapphire": {
+          "hex": "#85C1DC",
+          "gnome": "teal"
+        },
+        "blue": {
+          "hex": "#8CAAEE",
+          "gnome": "blue"
+        },
+        "lavender": {
+          "hex": "#BABBF1",
+          "gnome": "blue"
+        }
+      },
+      "ansi": {
+        "normal": [
+          "#51576D",
+          "#E78284",
+          "#A6D189",
+          "#E5C890",
+          "#8CAAEE",
+          "#F4B8E4",
+          "#81C8BE",
+          "#A5ADCE"
+        ],
+        "bright": [
+          "#626880",
+          "#E67172",
+          "#8EC772",
+          "#D9BA73",
+          "#7B9EF0",
+          "#F2A4DB",
+          "#5ABFB5",
+          "#B5BFE2"
+        ]
+      }
+    },
+    "catppuccin-latte": {
+      "label": "Catppuccin Latte",
+      "family": "catppuccin",
+      "scheme": "light",
+      "pair": "catppuccin-mocha",
+      "contrast": "aa",
+      "terminal_opacity_min": 81,
+      "source": {
+        "url": "https://github.com/catppuccin/palette",
+        "version": "1.8.0"
+      },
+      "default_accent": "mauve",
+      "gnome_accent_default": "purple",
+      "solid_accent": false,
+      "link": "accent",
+      "wallpaper_from": "catppuccin-mocha",
+      "icons": {
+        "overlay": true
+      },
+      "package": {
+        "window_buttons": "gnome",
+        "topbar": "floating",
+        "radius": 12,
+        "icons": "whitesur",
+        "dock": "macos",
+        "dock_opacity": 75,
+        "terminal_opacity": 100,
+        "terminal_cursor": "block",
+        "variant": "dark",
+        "wallpaper": "gen-orbit"
+      },
+      "base": {
+        "bg-0": "#EFF1F5",
+        "bg-1": "#E6E9EF",
+        "bg-2": "#DCE0E8",
+        "bg-3": "#CCD0DA",
+        "border": "#BCC0CC",
+        "fg-0": "#4C4F69",
+        "fg-1": "#5C5F77",
+        "fg-2": "#6C6F85",
+        "purple": "#8839EF",
+        "magenta": "#EA76CB",
+        "cyan": "#179299",
+        "red": "#D20F39",
+        "green": "#3C9829",
+        "yellow": "#B77615",
+        "blue": "#1E66F5"
+      },
+      "deviations": {
+        "yellow": {
+          "original": "#DF8E1D"
+        },
+        "green": {
+          "original": "#40A02B"
+        }
+      },
+      "accents": {
+        "rosewater": {
+          "hex": "#DC8A78",
+          "gnome": "pink"
+        },
+        "flamingo": {
+          "hex": "#DD7878",
+          "gnome": "pink"
+        },
+        "pink": {
+          "hex": "#EA76CB",
+          "gnome": "pink"
+        },
+        "mauve": {
+          "hex": "#8839EF",
+          "gnome": "purple"
+        },
+        "red": {
+          "hex": "#D20F39",
+          "gnome": "red"
+        },
+        "maroon": {
+          "hex": "#E64553",
+          "gnome": "red"
+        },
+        "peach": {
+          "hex": "#FE640B",
+          "gnome": "orange"
+        },
+        "yellow": {
+          "hex": "#DF8E1D",
+          "gnome": "yellow"
+        },
+        "green": {
+          "hex": "#40A02B",
+          "gnome": "green"
+        },
+        "teal": {
+          "hex": "#179299",
+          "gnome": "teal"
+        },
+        "sky": {
+          "hex": "#04A5E5",
+          "gnome": "teal"
+        },
+        "sapphire": {
+          "hex": "#209FB5",
+          "gnome": "teal"
+        },
+        "blue": {
+          "hex": "#1E66F5",
+          "gnome": "blue"
+        },
+        "lavender": {
+          "hex": "#7287FD",
+          "gnome": "blue"
+        }
+      },
+      "ansi": {
+        "normal": [
+          "#5C5F77",
+          "#D20F39",
+          "#40A02B",
+          "#DF8E1D",
+          "#1E66F5",
+          "#EA76CB",
+          "#179299",
+          "#ACB0BE"
+        ],
+        "bright": [
+          "#6C6F85",
+          "#DE293E",
+          "#49AF3D",
+          "#EEA02D",
+          "#456EFF",
+          "#FE85D8",
+          "#2D9FA8",
+          "#BCC0CC"
         ]
       }
     }

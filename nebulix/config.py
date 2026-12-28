@@ -7,7 +7,8 @@ from . import paths, themes
 
 COMPONENTS = ("gtk", "shell", "terminal", "starship", "fastfetch", "btop", "vscode", "nvim", "wallpaper", "icons")
 CHOICES = {
-    "theme": ("nebulix", "macos-dark", "macos-light", "nebulix-light"),
+    "theme": ("nebulix", "nebulix-light", "macos-dark", "macos-light",
+              "catppuccin-mocha", "catppuccin-macchiato", "catppuccin-frappe", "catppuccin-latte"),
     "variant": ("dark", "darker"),
     "window_buttons": ("gnome", "mac"),
     "topbar": ("floating", "solid", "translucent"),
@@ -17,7 +18,8 @@ CHOICES = {
     "icons": ("whitesur", "mactahoe", "mcmojave", "papirus", "keep"),
     "icon_folders": ("auto", "nebulix", "conjunto"),
     "font": ("auto", "keep"),
-    "vscode_theme": ("keep", "follow", "nebulix", "macos-dark", "macos-light", "nebulix-light"),
+    "vscode_theme": ("keep", "follow", "nebulix", "macos-dark", "macos-light", "nebulix-light",
+                     "catppuccin-mocha", "catppuccin-macchiato", "catppuccin-frappe", "catppuccin-latte"),
     "wallpaper": ("orbit", "horizon", "circuit", "code", "gen-orbit", "gen-horizon", "gen-circuit", "gen-code", "none"),
     "wallpaper_size": ("1080p", "1440p", "4k", "ultrawide"),
     "terminal_cursor": ("block", "ibeam", "underline"),
@@ -71,8 +73,12 @@ def validate(raw: dict) -> dict:
             ch = tuple(dict.fromkeys(ch + tuple(icons.SETS)))
         if cfg[k] not in ch:
             errs.append(f"{k} inválido: {cfg[k]!r} (use {', '.join(ch)})")
+    opacity, opacity_min = cfg["terminal_opacity"], themes.terminal_opacity_min(cfg["theme"])
+    below_theme_min = type(opacity) is int and opacity < opacity_min and opacity_min > 70
     for k, lo, hi in INT_RANGES:
-        if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or not lo <= cfg[k] <= hi:
+        if k == "terminal_opacity" and below_theme_min:
+            errs.append(f"terminal_opacity deve ser pelo menos {opacity_min} em {cfg['theme']}")
+        elif not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or not lo <= cfg[k] <= hi:
             errs.append(f"{k} deve ser inteiro entre {lo} e {hi}")
     comps = cfg["components"]
     if not isinstance(comps, list) or any(c not in COMPONENTS for c in comps):

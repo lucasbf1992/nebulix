@@ -109,16 +109,43 @@ RULES = [("fg-0", "bg-0", 7), ("fg-0", "bg-2", 7), ("fg-1", "bg-1", 7), ("fg-2",
          ("red", "bg-1", 3), ("green", "bg-1", 3), ("yellow", "bg-1", 3), ("link", "bg-1", 4.5)]
 
 
+STATUS_INK = ("on-red", "on-green", "on-yellow", "on-magenta")
+
+
+def rules(theme):
+    """The contrast rules of a theme: RULES as they are (`strict`), or for `aa` palette themes the 7:1 rules lowered to
+    4.5:1 and text on a status colour (short bold labels) lowered to 3:1."""
+    if themes.contrast_level(theme) == "aa":
+        return [(a, b, 4.5 if need == 7 else 3 if a in STATUS_INK else need) for a, b, need in RULES]
+    return list(RULES)
+
+
 def contrast_report(cfg):
     P, t = tokens(cfg)
-    return [(a, b, contrast(t[a], t[b]), need) for a, b, need in RULES]
+    return [(a, b, contrast(t[a], t[b]), need) for a, b, need in rules(cfg["theme"])]
+
+
+def deviation_problems(theme):
+    """A deviation is a hand-written replacement for an official colour that fails the floor; it is unneeded (an error)
+    when the original colour, put back, would pass every rule that reads that role."""
+    th = themes.get(theme)
+    errs = []
+    for role, d in th.get("deviations", {}).items():
+        if role not in th["base"]:
+            errs.append(f"tema {theme}: desvio de papel inexistente {role!r}")
+            continue
+        base = dict(th["base"], **{role: d["original"]})
+        need = [(a, b, n) for a, b, n in rules(theme) if role in (a, b) and a in base and b in base]
+        if need and all(contrast(base[a], base[b]) >= n for a, b, n in need):
+            errs.append(f"tema {theme}: desvio desnecessário em {role} ({d['original']} já passa no piso)")
+    return errs
 
 
 def terminal_contrast(cfg, opacity=None):
     """Worst case of the translucent terminal: text `fg-0` over the background blended at `opacity` (default: the
-    lowest allowed, 70%) onto pure white and pure black desktops. Returns the lower ratio."""
+    lowest the theme allows, `themes.terminal_opacity_min`) onto pure white and pure black desktops. Returns the lower ratio."""
     P, t = tokens(cfg)
-    o = (opacity or 70) / 100
+    o = (opacity or themes.terminal_opacity_min(cfg["theme"])) / 100
     bg = rgb(t["bg-0"])
     worst = 21
     for back in ((255, 255, 255), (0, 0, 0)):

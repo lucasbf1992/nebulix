@@ -16,9 +16,19 @@ def _pair_tokens(P, T, theme_id, others):
     return ((P, T), twin) if T["scheme"] == "dark" else (twin, (P, T))
 
 
+def terminal_name(theme_id):
+    """Name of the Ptyxis palette: `Nebulix`, `Nebulix macOS`, or `Nebulix <family>` for a palette theme
+    (`Catppuccin Mocha` -> `Nebulix Catppuccin`)."""
+    from . import themes
+    th = themes.get(theme_id)
+    if th.get("family"):
+        return "Nebulix " + th["label"].rsplit(" ", 1)[0]
+    return "Nebulix" if theme_id.startswith("nebulix") else "Nebulix macOS"
+
+
 def ptyxis(P, T, dist, theme_id="nebulix", others=(), cfg=None):
     """Ptyxis palette with a [Dark] and a [Light] section (the twin theme), picked by the system colour scheme."""
-    lines = ["[Palette]", "Name=" + ("Nebulix" if theme_id.startswith("nebulix") else "Nebulix macOS")]
+    lines = ["[Palette]", "Name=" + terminal_name(theme_id)]
     for section, (p, t) in zip(("Dark", "Light"), _pair_tokens(P, T, theme_id, others)):
         a = p["ansi"]["normal"] + p["ansi"]["bright"]
         lines += ["", f"[{section}]", f"Foreground={t['fg-0']}", f"Background={t['bg-0']}", f"Cursor={t['purple']}"]
@@ -74,7 +84,7 @@ def vscode(P, T, dist, theme_id=None, extra=()):
     for i, tname, light, theme in entries:
         _w(d / f"themes/{i}.json", json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
     pkg = {
-        "name": "nebulix-theme", "displayName": "Nebulix", "description": "Themes for developers: Nebulix, macOS Dark and Light.",
+        "name": "nebulix-theme", "displayName": "Nebulix", "description": "Themes for developers: Nebulix, macOS Dark and Light, Catppuccin.",
         "version": P["version"], "publisher": "nebulix", "license": "MIT",
         "engines": {"vscode": "^1.80.0"}, "categories": ["Themes"],
         "contributes": {"themes": [{"label": tname, "uiTheme": "vs" if light else "vs-dark", "path": f"./themes/{i}.json"}
