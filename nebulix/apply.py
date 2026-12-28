@@ -295,7 +295,8 @@ def _ptyxis(st, cfg, stage, dry, log):
     if not dry:
         st.note(f"ptyxis:{u}")
     prof = f"{PTYXIS}.Profile:/org/gnome/Ptyxis/Profiles/{u}/"
-    for k, v in (("label", q("Nebulix")), ("palette", q("nebulix")), ("opacity", f"{cfg['terminal_opacity'] / 100:.2f}"),
+    label = "Nebulix" if not themes.get(cfg["theme"]).get("family") else gen.terminal_name(cfg["theme"])
+    for k, v in (("label", q(label)), ("palette", q("nebulix")), ("opacity", f"{cfg['terminal_opacity'] / 100:.2f}"),
                  ("cell-height-scale", f"{cfg['terminal_line_height'] / 100:g}")):
         st.gs_set(prof, k, v)
     st.gs_set(PTYXIS, "default-profile-uuid", q(u))

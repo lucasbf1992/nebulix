@@ -10,7 +10,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Graphene, GLib, Gtk  # noqa: E402
 
-from nebulix import gui, icons  # noqa: E402
+from nebulix import config, gui, icons, themes  # noqa: E402
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -87,6 +87,87 @@ def check_icons_page(win):
     win._update_icons_view()
 
 
+# the theme names of AC 20, with the descriptions the two Nebulix labels already carried in 0.5.0
+THEME_ORDER = ["Nebulix (roxo escuro)", "Nebulix Light (roxo claro)", "macOS Dark", "macOS Light", "Catppuccin Mocha", "Catppuccin Macchiato",
+               "Catppuccin Frappé", "Catppuccin Latte"]
+FLAVORS = ("catppuccin-mocha", "catppuccin-macchiato", "catppuccin-frappe", "catppuccin-latte")
+
+
+def choose(win, theme):
+    """What the theme combo does, minus saving and applying to the session (win.set would do both)."""
+    win.cfg = config.apply_theme(win.cfg, theme)
+    win._sync()
+
+
+def inside(win, widget):
+    """Drawn, at full swatch size and entirely within the window."""
+    ok, r = widget.compute_bounds(win)
+    return (ok and widget.get_mapped() and r.get_width() >= 26 and r.get_height() >= 26 and r.get_x() >= 0 and r.get_y() >= 0
+            and r.get_x() + r.get_width() <= win.get_width() and r.get_y() + r.get_height() <= win.get_height())
+
+
+def laid_out(widgets_):
+    """Waits up to 20 ticks for new widgets to get a size: the compositor may hold back frames (and so layout) for a
+    while. Use with `yield from`; the checks that follow still judge whatever is on screen."""
+    for _ in range(20):
+        yield
+        if all(w.get_width() > 0 for w in widgets_):
+            return
+
+
+def report(before, line):
+    """Prints a check's "ok:" line only when nothing failed since `before`."""
+    if len(failures) == before:
+        print("ok:", line, flush=True)
+
+
+def theme_checks(win, look):
+    """C21, C22, C23 and C31. Each `yield` lets the window lay itself out before the next look at it."""
+    original = dict(win.cfg)
+    win.set_visible_page(look)
+    variant, wallpaper = win.rows["variant"][0], win.rows["wallpaper"]
+    opacity = win.rows["terminal_opacity"][0].get_adjustment()
+
+    n = len(failures)
+    got = strings(win.rows["theme"][0])
+    check(got == THEME_ORDER, f"seletor de tema: {got}")
+    report(n, "seletor de tema na ordem dos 8 temas")
+
+    n = len(failures)
+    for th in FLAVORS:
+        choose(win, "nebulix")
+        check(variant.get_visible(), "nebulix deveria mostrar o seletor de variante antes do sabor")
+        choose(win, th)
+        yield from laid_out(win._swatches.values())
+        check(not variant.get_visible(), f"{th}: seletor de variante visível")
+        swatches = list(win._swatches.values())
+        check([b.get_tooltip_text() for b in swatches] == list(themes.accent_names(th)) and len(swatches) == 14,
+              f"{th}: {len(swatches)} destaques")
+        cut = [b.get_tooltip_text() for b in swatches if not inside(win, b)]
+        check(not cut, f"{th}: destaques cortados ou fora da janela: {cut}")
+        row, opts = wallpaper
+        check(opts[row.get_selected()] == "gen-orbit", f"{th}: wallpaper mostra {opts[row.get_selected()]}")
+        shot(win, f"look-{th}")
+    report(n, "catppuccin esconde a variante, mostra 14 destaques inteiros e gen-orbit")
+
+    n = len(failures)
+    choose(win, "nebulix")
+    yield
+    check(variant.get_visible() and variant.get_mapped(), "nebulix não mostra o seletor de variante de novo")
+    report(n, "nebulix mostra a variante de novo")
+
+    n = len(failures)
+    for th, lo in (("catppuccin-latte", 81), ("nebulix", 70)):
+        choose(win, th)
+        yield from laid_out(win._swatches.values())
+        got = (opacity.get_lower(), opacity.get_upper())
+        check(got == (lo, 100), f"{th}: opacidade do terminal vai de {got[0]:g} a {got[1]:g}")
+    report(n, "opacidade do terminal começa no mínimo do tema")
+
+    win.cfg = original
+    win._sync()
+
+
 def go(a):
     win = gui.SettingsWindow(a)
     win.set_default_size(720, 900)
@@ -97,9 +178,12 @@ def go(a):
         check(False, f"check_icons_page: {e!r}")
     pl = pages(win)
     state = {"i": 0}
+    checks = theme_checks(win, pl[0])
 
     def step():
         try:
+            if state["i"] == 0 and next(checks, StopIteration) is not StopIteration:
+                return True
             i = state["i"]
             if i > 0:
                 shot(win, f"page{i}-{pl[i-1].get_title()}")

@@ -160,6 +160,8 @@ class SettingsWindow(Adw.PreferencesWindow):
         """Refresh every control after the config changed under it (theme package)."""
         self._syncing = True
         try:
+            if "terminal_opacity" in self.rows:
+                self.rows["terminal_opacity"][0].get_adjustment().set_lower(themes.terminal_opacity_min(self.cfg["theme"]))
             for key, (row, opts) in self.rows.items():
                 if opts is None:
                     row.set_value(self.cfg[key])
@@ -168,7 +170,7 @@ class SettingsWindow(Adw.PreferencesWindow):
             self._fill_accents()
             self._update_icons_view()
             if "variant" in self.rows:
-                self.rows["variant"][0].set_visible(themes.get(self.cfg["theme"])["scheme"] == "dark")
+                self.rows["variant"][0].set_visible(themes.has_darker(self.cfg["theme"]))
         finally:
             self._syncing = False
 
@@ -219,7 +221,9 @@ class SettingsWindow(Adw.PreferencesWindow):
         page.add(gt)
         g = Adw.PreferencesGroup(title="Cores")
         row = Adw.ActionRow(title="Destaque", subtitle="Cor principal de seleção, botões e foco")
-        self.accent_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
+        # palette themes bring up to 14 accents: a flow box wraps them instead of pushing the window wider
+        self.accent_box = Gtk.FlowBox(valign=Gtk.Align.CENTER, selection_mode=Gtk.SelectionMode.NONE, column_spacing=8,
+                                      row_spacing=8, max_children_per_line=7, min_children_per_line=1, homogeneous=True)
         row.add_suffix(self.accent_box)
         g.add(row)
         self.hexrow = Adw.EntryRow(title="Cor personalizada (#RRGGBB)")
@@ -227,8 +231,8 @@ class SettingsWindow(Adw.PreferencesWindow):
         self.hexrow.connect("apply", lambda r: self.set("accent", r.get_text().strip()))
         g.add(self.hexrow)
         self._fill_accents()
-        self.combo(g, "Variante", "variant", "Darker usa fundo preto puro (telas OLED); só nos temas escuros")
-        self.rows["variant"][0].set_visible(themes.get(self.cfg["theme"])["scheme"] == "dark")
+        self.combo(g, "Variante", "variant", "Darker usa fundo preto puro (telas OLED); só nos temas que têm essa variante")
+        self.rows["variant"][0].set_visible(themes.has_darker(self.cfg["theme"]))
         page.add(g)
         g2 = Adw.PreferencesGroup(title="Janelas e barra")
         self.combo(g2, "Botões da janela", "window_buttons")
@@ -269,7 +273,8 @@ class SettingsWindow(Adw.PreferencesWindow):
         gp.add(back)
         page.add(gp)
         g = Adw.PreferencesGroup(title="Visual", description="Vale para o Ptyxis e o GNOME Terminal. Cada tema traz o seu padrão de transparência e cursor.")
-        self.spin(g, "Opacidade do fundo", "terminal_opacity", 70, 100, "em % (100 = opaco)")
+        self.spin(g, "Opacidade do fundo", "terminal_opacity", themes.terminal_opacity_min(self.cfg["theme"]), 100,
+                  "em % (100 = opaco); o mínimo depende do tema, para o texto continuar legível")
         self.combo(g, "Cursor", "terminal_cursor")
         self.combo(g, "Fonte", "terminal_font", "Usa JetBrainsMono Nerd Font ou JetBrains Mono, o que estiver instalado (sudo apt install fonts-jetbrains-mono)")
         self.spin(g, "Tamanho da fonte", "terminal_font_size", 8, 20)

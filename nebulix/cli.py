@@ -7,11 +7,12 @@ from . import __version__, config, doctor, paths, themes
 from .apply import apply
 from .restore import restore
 
-HELP = """nebulix {v} — temas para GNOME (Nebulix, macOS Dark, macOS Light, Nebulix Light)
+HELP = """nebulix {v} — temas para GNOME (Nebulix, macOS Dark, macOS Light, Nebulix Light, Catppuccin)
 
   nebulix                      abre o app de personalização
   nebulix apply [--dry-run]    aplica a configuração atual   (alias: install)
-  nebulix theme [NOME]         lista os temas ou aplica um (nebulix | macos-dark | macos-light | nebulix-light)
+  nebulix theme [NOME]         lista os temas ou aplica um (nebulix | macos-dark | macos-light | nebulix-light |
+                               catppuccin-mocha | catppuccin-macchiato | catppuccin-frappe | catppuccin-latte)
   nebulix config list|get K|set K=V ...   ver/alterar (aplica ao salvar, use --no-apply p/ não aplicar)
   nebulix status               mostra config e o que está instalado
   nebulix undo [--dry-run]     volta ao que era antes do Nebulix        (alias: uninstall)

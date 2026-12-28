@@ -8,15 +8,43 @@ ALIASES = {"macos": "macos-dark", "claro": "macos-light", "light": "macos-light"
            "nebulix-claro": "nebulix-light"}
 # keys a theme changes when it is chosen ("pacote"); each stays adjustable afterwards
 PACKAGE_KEYS = ("window_buttons", "topbar", "radius", "icons", "dock", "dock_opacity", "variant",
-                "terminal_opacity", "terminal_cursor")
-
-
-# the light/dark twin of each theme (the terminal palette carries both, the terminal picks by the system scheme)
-PAIRS = {"nebulix": "nebulix-light", "nebulix-light": "nebulix", "macos-dark": "macos-light", "macos-light": "macos-dark"}
+                "terminal_opacity", "terminal_cursor", "wallpaper")  # wallpaper: only palette themes carry it
 
 
 def pair(name: str) -> str:
-    return PAIRS[name]
+    """The theme the terminal shows in the opposite system scheme (its `pair` field; several dark flavours can share
+    one light twin, so it is not symmetric)."""
+    return get(name)["pair"]
+
+
+def has_darker(name: str) -> bool:
+    """Whether the theme offers the `darker` (OLED) variant; palette themes do not, their flavours are the variants."""
+    return "darker" in get(name)
+
+
+def contrast_level(name: str) -> str:
+    """`strict` (own themes, the 0.5 rules) or `aa` (palette themes: official colours, 7:1 rules lowered to 4.5:1)."""
+    return get(name).get("contrast", "strict")
+
+
+def terminal_opacity_min(name: str) -> int:
+    """Lowest terminal opacity (%) that keeps terminal text at 4.5:1 over any desktop; 70 unless the theme says more."""
+    return get(name).get("terminal_opacity_min", 70)
+
+
+def catalogue_problems(cat=None):
+    """Structural errors of the theme catalogue: every theme needs a `pair` that exists and has the other scheme."""
+    th = (cat or load_all())["themes"]
+    errs = []
+    for name, t in th.items():
+        p = t.get("pair")
+        if p is None:
+            errs.append(f"tema {name}: sem pair")
+        elif p not in th:
+            errs.append(f"tema {name}: pair {p!r} não existe")
+        elif th[p]["scheme"] == t["scheme"]:
+            errs.append(f"tema {name}: pair {p!r} tem o mesmo esquema ({t['scheme']})")
+    return errs
 
 
 def load_all() -> dict:

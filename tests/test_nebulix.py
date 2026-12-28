@@ -194,7 +194,9 @@ class TestThemes(Sandbox):
         pkg = json.loads((out / "vscode/nebulix-theme/package.json").read_text())
         self.assertEqual(pkg["contributes"]["themes"][0]["uiTheme"], "vs")
         ui = {t["label"]: t["uiTheme"] for t in pkg["contributes"]["themes"]}
-        self.assertEqual(ui, {"Nebulix macOS Light": "vs", "Nebulix Dark": "vs-dark", "Nebulix macOS Dark": "vs-dark", "Nebulix Light": "vs"})
+        self.assertEqual(ui, {"Nebulix macOS Light": "vs", "Nebulix Dark": "vs-dark", "Nebulix macOS Dark": "vs-dark", "Nebulix Light": "vs",
+                              "Nebulix Catppuccin Mocha": "vs-dark", "Nebulix Catppuccin Macchiato": "vs-dark",
+                              "Nebulix Catppuccin Frappé": "vs-dark", "Nebulix Catppuccin Latte": "vs"})
         for t in pkg["contributes"]["themes"]:
             self.assertTrue((out / "vscode/nebulix-theme" / t["path"]).exists())
         theme = json.loads((out / "vscode/nebulix-theme/themes/macos-light.json").read_text())
@@ -619,7 +621,9 @@ class TestTerminal(Sandbox):
         got = {th: (c["terminal_opacity"], c["terminal_cursor"]) for th in config.CHOICES["theme"]
                for c in [config.apply_theme(config.validate({}), th)]}
         self.assertEqual(got, {"nebulix": (90, "block"), "macos-dark": (95, "ibeam"),
-                               "macos-light": (100, "ibeam"), "nebulix-light": (100, "block")})
+                               "macos-light": (100, "ibeam"), "nebulix-light": (100, "block"),
+                               "catppuccin-mocha": (95, "block"), "catppuccin-macchiato": (95, "block"),
+                               "catppuccin-frappe": (95, "block"), "catppuccin-latte": (100, "block")})
         for bad in ({"terminal_opacity": 50}, {"terminal_cursor": "x"}, {"terminal_rows": 5}, {"terminal_padding": "maybe"}):
             with self.assertRaises(ValueError):
                 config.validate(bad)
